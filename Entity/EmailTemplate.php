@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\EmailTemplate\Entity;
+namespace Axioma\EmailTemplateBundle\Entity;
 
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
