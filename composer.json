@@ -1,5 +1,5 @@
 {
-    "name": "axioma/email-tempate-bundle",
+    "name": "axioma/email-template-bundle",
     "type": "symfony-bundle",
     "description": "Email templates with variables",
     "keywords": ["email", "template", "bundle"],
