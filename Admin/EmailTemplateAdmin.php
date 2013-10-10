@@ -53,9 +53,9 @@ class EmailTemplateAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $mapper)
     {
         $mapper
-            ->add('keyword')
-            ->add('title')
-            ->add('subject')
+            ->add('keyword', null, array('label' => 'Ключевое слово'))
+            ->add('title', null, array('label' => 'Название'))
+            ->add('subject', null, array('label' => 'Тема письма'))
         ;
     }
 
@@ -65,9 +65,9 @@ class EmailTemplateAdmin extends Admin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->add('keyword')
-            ->add('title')
-            ->add('subject')
+            ->add('keyword', null, array('label' => 'Ключевое слово'))
+            ->add('title', null, array('label' => 'Название'))
+            ->add('subject', null, array('label' => 'Тема письма'))
             ->add('_action', '_action', array(
                 'actions' => array(
                     'edit' => array()
@@ -92,14 +92,17 @@ class EmailTemplateAdmin extends Admin
 
         $formMapper
             ->add('keyword', null, array(
+                'label' => 'Ключевое слово',
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
             ->add('title', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
+                'label' => 'Название'
             ))
-            ->add('subject')
+            ->add('subject', null, array('label' => 'Тема письма'))
             ->add('content', 'textarea', array(
-                'attr' => array('class' => 'tinymce')
+                'attr' => array('class' => 'tinymce'),
+                'label' => 'Текст'
             ))
             ->setHelps(array(
                     'subject' => $help,

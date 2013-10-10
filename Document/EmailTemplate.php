@@ -70,6 +70,11 @@ class EmailTemplate
      */
     private $updatedAt;
 
+    public function __toString()
+    {
+        return $this->title;
+    }
+
     /**
      * Get id
      *
