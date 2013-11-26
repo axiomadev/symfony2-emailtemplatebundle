@@ -54,7 +54,7 @@ class EmailTemplateAdmin extends Admin
     {
         $mapper
             ->add('keyword')
-            ->add('title')
+            ->add('description')
             ->add('subject')
         ;
     }
@@ -66,7 +66,7 @@ class EmailTemplateAdmin extends Admin
     {
         $listMapper
             ->add('keyword')
-            ->add('title')
+            ->add('description')
             ->add('subject')
             ->add('_action', '_action', array(
                 'actions' => array(
@@ -94,7 +94,7 @@ class EmailTemplateAdmin extends Admin
             ->add('keyword', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
-            ->add('title', null, array(
+            ->add('description', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
             ->add('subject', 'i18n')

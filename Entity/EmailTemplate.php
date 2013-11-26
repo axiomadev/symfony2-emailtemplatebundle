@@ -36,13 +36,13 @@ class EmailTemplate
     protected $keyword;
 
     /**
-     * @ORM\Column(name="title", type="string", length=255)
+     * @ORM\Column(name="description", type="string", length=255)
      * @Assert\NotBlank
      * @Assert\Length(
      *      max="255"
      * )
      */
-    protected $title;
+    protected $description;
 
     /**
      * @ORM\Column(name="subject", type="string", length=255)
