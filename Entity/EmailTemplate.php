@@ -2,15 +2,18 @@
 
 namespace Axioma\EmailTemplateBundle\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use Gedmo\Mapping\Annotation as Gedmo;
 
 /**
  * @ORM\Entity
  * @ORM\Table(name="email_templates", indexes={
  *      @ORM\Index(name="email_template_key_idx", columns={"keyword"})
  * })
+ * @Gedmo\TranslationEntity(class="Axioma\EmailTemplateBundle\Entity\EmailTemplateTranslation")
  * @ORM\HasLifecycleCallbacks
  * @UniqueEntity("keyword")
  */
@@ -76,10 +79,17 @@ class EmailTemplate
     private $updatedAt;
 
     /**
+     * @ORM\OneToMany(targetEntity="FaqTranslation", mappedBy="object", cascade={"persist", "remove"})
+     * @var ArrayCollection
+     */
+    protected $translations;
+
+    /**
      * Construct
      */
     public function __construct()
     {
+        $this->translations = new ArrayCollection();
     }
 
     /**
@@ -250,5 +260,28 @@ class EmailTemplate
     public function __toString()
     {
         return '' . $this->title;
+    }
+
+    /**
+     * Set translations
+     *
+     * @param ArrayCollection $translations
+     * @return Faq
+     */
+    public function setTranslations(ArrayCollection $translations)
+    {
+        $this->translations = $translations;
+
+        return $this;
+    }
+
+    /**
+     * Get translations
+     *
+     * @return ArrayCollection
+     */
+    public function getTranslations()
+    {
+        return $this->translations;
     }
 }

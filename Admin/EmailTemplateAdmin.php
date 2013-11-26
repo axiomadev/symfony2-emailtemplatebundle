@@ -97,10 +97,12 @@ class EmailTemplateAdmin extends Admin
             ->add('title', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
-            ->add('subject')
-            ->add('content', 'textarea', array(
-                'attr' => array('class' => 'tinymce')
-            ))
+            ->add('subject', 'i18n')
+            ->add('content', 'i18n', array(
+                'type' => 'textarea',
+                'options' => array(
+                    'attr' => array('class' => 'tinymce')
+                )))
             ->setHelps(array(
                     'subject' => $help,
                     'content' => $help
