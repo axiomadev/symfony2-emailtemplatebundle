@@ -116,26 +116,26 @@ class EmailTemplate
     }
 
     /**
-     * Set title
+     * Set description
      *
-     * @param string $title
+     * @param string $description
      * @return EmailTemplate
      */
-    public function setTitle($title)
+    public function setDescription($description)
     {
-        $this->title = $title;
+        $this->description = $description;
 
         return $this;
     }
 
     /**
-     * Get title
+     * Get description
      *
      * @return string
      */
-    public function getTitle()
+    public function getDescription()
     {
-        return $this->title;
+        return $this->description;
     }
 
     /**
@@ -249,6 +249,6 @@ class EmailTemplate
      */
     public function __toString()
     {
-        return '' . $this->title;
+        return '' . $this->description;
     }
 }
