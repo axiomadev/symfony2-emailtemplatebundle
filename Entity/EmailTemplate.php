@@ -79,7 +79,7 @@ class EmailTemplate
     private $updatedAt;
 
     /**
-     * @ORM\OneToMany(targetEntity="FaqTranslation", mappedBy="object", cascade={"persist", "remove"})
+     * @ORM\OneToMany(targetEntity="EmailTemplateTranslation", mappedBy="object", cascade={"persist", "remove"})
      * @var ArrayCollection
      */
     protected $translations;
