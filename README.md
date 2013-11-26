@@ -15,7 +15,6 @@ Installation
     2. Enable the Bundle
     3. Install assets
     4. Update database schema
-    5. (Optionally) Change group and label for sonata dashboard
 
 
     - Add line to the block "require":
@@ -32,14 +31,12 @@ Installation
         "new Axioma\EmailTemplateBundle\EmailTemplateBundle(),"
 
     - Install new assets:
-        php app/console assets:install web --symlink
+        php app/console assets:publish web --symlink
 
     - Update your database schema:
         php app/console doctrine:schema:update --force
 
-    - Add 2 parameters to your services.yml:
-        axioma.email_template.admin.group: 'Content'
-        axioma.email_template.admin.label: 'Email templates'
+
 
 Fixtures
 -------------
