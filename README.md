@@ -38,7 +38,7 @@ Installation
         php app/console doctrine:schema:update --force
 
     - Add 2 parameters to your services.yml:
-        axioma.email_template.admin.group: 'Content'
+        axioma.email_template.admin.group: 'Email'
         axioma.email_template.admin.label: 'Email templates'
 
 Fixtures
