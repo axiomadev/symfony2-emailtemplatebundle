@@ -1,5 +1,6 @@
 parameters:
-#    email_template.example.class: Axioma\EmailTemplateBundle\Example
+    axioma.email_template.admin.group: 'Контент'
+    axioma.email_template.admin.label: 'Шаблоны почтовых сообщений'
 
 services:
 
@@ -7,5 +8,5 @@ services:
         class: Axioma\EmailTemplateBundle\Admin\EmailTemplateAdmin
         arguments: [null, Axioma\EmailTemplateBundle\Entity\EmailTemplate, null]
         tags:
-            - { name: sonata.admin, manager_type: orm, group: 'Контент', label: 'Шаблоны почтовых сообщений' }
+            - { name: sonata.admin, manager_type: orm, group: %axioma.email_template.admin.group%, label: %axioma.email_template.admin.label% }
 
