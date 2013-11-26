@@ -37,7 +37,9 @@
         "sonata-project/easy-extends-bundle": "dev-master",
         "sonata-project/exporter": "1.3.*",
         "friendsofsymfony/user-bundle": "1.3.*",
-        "genemu/form-bundle": "2.2.*@dev"
+        "genemu/form-bundle": "2.2.*@dev",
+        "stof/doctrine-extensions-bundle": "dev-master",
+        "ideea/translation-extra-bundle": "dev-master"
     },
     "minimum-stability": "dev",
     "target-dir": "Axioma/EmailTemplateBundle"
