@@ -99,6 +99,7 @@ class EmailTemplateAdmin extends Admin
             ))
             ->add('subject')
             ->add('content', 'textarea', array(
+				'required' => false,
                 'attr' => array('class' => 'tinymce')
             ))
             ->setHelps(array(
