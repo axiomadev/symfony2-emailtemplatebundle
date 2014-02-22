@@ -284,4 +284,21 @@ class EmailTemplate
     {
         return $this->translations;
     }
+
+    /**
+     * Adds translations.
+     *
+     * @param EmailTemplateTranslation $translation
+     *
+     * @return $this
+     */
+    public function addTranslation(EmailTemplateTranslation $translation)
+    {
+        if (!$this->translations->contains($translation)) {
+            $this->translations[] = $translation;
+            $translation->setObject($this);
+        }
+
+        return $this;
+    }
 }
