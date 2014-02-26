@@ -301,4 +301,14 @@ class EmailTemplate
 
         return $this;
     }
+
+    /**
+     * Remove translations
+     *
+     * @param \Axioma\EmailTemplateBundle\Entity\EmailTemplateTranslation $translations
+     */
+    public function removeTranslation(\Axioma\EmailTemplateBundle\Entity\EmailTemplateTranslation $translations)
+    {
+        $this->translations->removeElement($translations);
+    }
 }
