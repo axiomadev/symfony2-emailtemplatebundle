@@ -16,6 +16,7 @@ Installation
     3. Install assets
     4. Update database schema
     5. (Optionally) Change group and label for sonata dashboard
+    6. (Optionally) Change i18n form type
 
 
     - Add line to the block "require":
@@ -40,6 +41,9 @@ Installation
     - Add 2 parameters to your services.yml:
         axioma.email_template.admin.group: 'Email'
         axioma.email_template.admin.label: 'Email templates'
+
+    - Add 1 parameter to your services.yml
+        axioma.email_temolate.admin.i18n_form_type: 'a2lix_translations_gedmo'
 
 Fixtures
 -------------

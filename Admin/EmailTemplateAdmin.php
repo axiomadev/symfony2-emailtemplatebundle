@@ -82,6 +82,9 @@ class EmailTemplateAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $emailTemplate = $this->getSubject();
+        $i18nFormType = $this->getConfigurationPool()
+            ->getContainer()
+            ->getParameter('axioma.email_temolate.admin.i18n_form_type');
 
         $help = '';
         $variables = unserialize($emailTemplate->getVariables());
@@ -90,24 +93,35 @@ class EmailTemplateAdmin extends Admin
             $help = '<b>' . $this->translator->trans('Available variables') . '</b>:<br />%' . implode('%<br />%', $variables) . '%';
         }
 
+        $i18nFields = array(
+            'subject' => array(
+
+            ),
+            'content' => array(
+                'attr' => array('class' => 'tinymce'),
+            )
+        );
+
         $formMapper
             ->add('keyword', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
             ->add('description', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
+            ));
+
+        $formMapper
+            ->add('translations', $i18nFormType, array(
+                'translatable_class' => 'Axioma\EmailTemplateBundle\Entity\EmailTemplate',
+                'fields' => $i18nFields
             ))
-            ->add('subject', 'i18n')
-            ->add('content', 'i18n', array(
-                'type' => 'textarea',
-				'required' => false,
-                'options' => array(
-                    'attr' => array('class' => 'tinymce')
-                )))
+        ;
+
+        $formMapper
             ->setHelps(array(
-                    'subject' => $help,
-                    'content' => $help
-                ))
+                'subject' => $help,
+                'content' => $help
+            ))
         ;
     }
 
