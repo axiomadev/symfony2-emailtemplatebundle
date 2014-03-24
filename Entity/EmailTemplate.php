@@ -36,6 +36,7 @@ class EmailTemplate
     protected $keyword;
 
     /**
+     * @Gedmo\Translatable
      * @ORM\Column(name="description", type="string", length=255)
      * @Assert\NotBlank
      * @Assert\Length(
@@ -45,6 +46,7 @@ class EmailTemplate
     protected $description;
 
     /**
+     * @Gedmo\Translatable
      * @ORM\Column(name="subject", type="string", length=255)
      * @Assert\NotBlank
      * @Assert\Length(
@@ -54,6 +56,7 @@ class EmailTemplate
     protected $subject;
 
     /**
+     * @Gedmo\Translatable
      * @ORM\Column(name="content", type="text")
      * @Assert\NotBlank
      */
