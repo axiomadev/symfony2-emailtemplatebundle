@@ -9,6 +9,7 @@ Features
     - Adds fully functional section to the SonataAdmin
     - ...............
 
+
 Installation
 -------------
     1. Download EmailTemplateBundle using composer
@@ -43,7 +44,14 @@ Installation
         axioma.email_template.admin.label: 'Email templates'
 
     - Add 1 parameter to your services.yml
-        axioma.email_temolate.admin.i18n_form_type: 'a2lix_translations_gedmo'
+        axioma.email_template.admin.i18n_form_type: 'a2lix_translations_gedmo'
+
+
+Usage of variables
+-------------
+    Variables are stored as serialized array in property "variables".
+    They are displayed as %var1%, %var2% after "content" field in a form.
+
 
 Fixtures
 -------------

@@ -1,7 +1,7 @@
 parameters:
     axioma.email_template.admin.group: 'Контент'
     axioma.email_template.admin.label: 'Шаблоны почтовых сообщений'
-    axioma.email_temolate.admin.i18n_form_type: 'a2lix_translations_gedmo'
+    axioma.email_template.admin.i18n_form_type: 'a2lix_translations_gedmo'
 
 services:
 

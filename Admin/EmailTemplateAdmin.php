@@ -84,7 +84,7 @@ class EmailTemplateAdmin extends Admin
         $emailTemplate = $this->getSubject();
         $i18nFormType = $this->getConfigurationPool()
             ->getContainer()
-            ->getParameter('axioma.email_temolate.admin.i18n_form_type');
+            ->getParameter('axioma.email_template.admin.i18n_form_type');
 
         $help = '';
         $variables = unserialize($emailTemplate->getVariables());
@@ -117,12 +117,7 @@ class EmailTemplateAdmin extends Admin
             ))
         ;
 
-        $formMapper
-            ->setHelps(array(
-                'subject' => $help,
-                'content' => $help
-            ))
-        ;
+        $formMapper->setHelps(array('translations' => $help));
     }
 
     /**
