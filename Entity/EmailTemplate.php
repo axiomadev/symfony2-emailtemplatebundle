@@ -36,7 +36,6 @@ class EmailTemplate
     protected $keyword;
 
     /**
-     * @Gedmo\Translatable
      * @ORM\Column(name="description", type="string", length=255)
      * @Assert\NotBlank
      * @Assert\Length(
