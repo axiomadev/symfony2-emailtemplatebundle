@@ -6,6 +6,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping AS ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation;
+use Axioma\AdminBundle\Validator\Constraints as AxiomaAssert;
+
 use Gedmo\Mapping\Annotation as Gedmo;
 
 /**
@@ -16,6 +19,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
  * @Gedmo\TranslationEntity(class="Axioma\EmailTemplateBundle\Entity\EmailTemplateTranslation")
  * @ORM\HasLifecycleCallbacks
  * @UniqueEntity("keyword")
+ * @AxiomaAssert\Translatable
  */
 class EmailTemplate
 {
@@ -46,18 +50,15 @@ class EmailTemplate
 
     /**
      * @Gedmo\Translatable
-     * @ORM\Column(name="subject", type="string", length=255)
-     * @Assert\NotBlank
-     * @Assert\Length(
-     *      max="255"
-     * )
+     * @ORM\Column(name="subject", type="string", length=255, nullable=true)
+     * @TranslatableFieldAnnotation(notNull=true)
      */
     protected $subject;
 
     /**
      * @Gedmo\Translatable
-     * @ORM\Column(name="content", type="text")
-     * @Assert\NotBlank
+     * @ORM\Column(name="content", type="text", nullable=true)
+     * @TranslatableFieldAnnotation(notNull=true)
      */
     protected $content;
 
