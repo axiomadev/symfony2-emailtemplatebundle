@@ -10,14 +10,14 @@ Features
 
 Preview
 -------------
-![Page Bundle](http://i.imgur.com/HmMme65.png)
+![EmailTemplateBundle](http://i.imgur.com/HmMme65.png)
 
 Installation
 -------------
 
 1. Add bundle into composer.json
 2. And add axioma repository for all our bundles
-3. Download FeedbackBundle via composer
+3. Download EmailTemplateBundle via composer
 4. Enable the Bundle
 5. Install assets
 6. Update your database schema
