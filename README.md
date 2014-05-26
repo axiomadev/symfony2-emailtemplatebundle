@@ -6,38 +6,77 @@ The Bundle adds fully functional email templates with custom variables.
 Features
 -------------
 
-    - Adds fully functional section to the SonataAdmin
-    - ...............
+- Adds fully functional section to the SonataAdmin
+
+Preview
+-------------
+![Page Bundle](http://i.imgur.com/HmMme65.png)
 
 Installation
 -------------
-    1. Download EmailTemplateBundle using composer
-    2. Enable the Bundle
-    3. Install assets
-    4. Update database schema
 
+1. Add bundle into composer.json
+2. And add axioma repository for all our bundles
+3. Download FeedbackBundle via composer
+4. Enable the Bundle
+5. Install assets
+6. Update your database schema
+7. (Optionally) Change group for sonata dashboard
+8. (Optionally) Change label for sonata dashboard
 
-    - Add line to the block "require":
-        "axioma/email-template-bundle": "dev-master"
+***
 
-    - Add block "repositories" if not exists or add line to existing:
-        "repositories":{
-            "axioma/email-template-bundle":{ "type":"git", "url":"http://lab.axioma.lv/symfony2/emailtemplatebundle.git" }
-        },
+#### 1. Add line to the block "require":
 
-    - Run composer install
+```yaml
+"axioma/email-template-bundle": "dev-master"
+```
 
-    - Enable bundle in AppKernel.php:
-        "new Axioma\EmailTemplateBundle\EmailTemplateBundle(),"
+#### 2. Add "repositories" block if not exists or add line to existing:
 
-    - Install new assets:
-        php app/console assets:install web --symlink
+```yaml
+{
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "http://packages.axioma.lv"
+        }
+    ]
+}
+```
 
-    - Update your database schema:
-        php app/console doctrine:schema:update --force
+#### 3. Run composer
 
+```bash
+composer update axioma/email-template-bundle
+```
 
+#### 4. Enable bundles in AppKernel.php
 
-Fixtures
--------------
-    Example for testing purposes available here: http://lab.axioma.lv/symfony2/emailtemplatebundle/wikis/fixtures
+```php
+new Axioma\EmailTemplateBundle\EmailTemplateBundle(),
+```
+
+#### 5. Install new assets
+
+```bash
+php app/console assets:publish web --symlink
+```
+
+#### 6.Update your database schema
+
+```bash
+php app/console doctrine:schema:update --force
+```
+
+#### 7. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.email_template.admin.group: 'Content'
+```
+
+#### 8. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.email_template.admin.label: 'Email templates'
+```
