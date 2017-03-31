@@ -15,11 +15,11 @@
     },
     "require": {
         "symfony/symfony": ">=2.3",
-        "doctrine/orm": "~2.2,>=2.2.3,<=2.5",
+        "doctrine/orm": "~2.2,>=2.2.3,<2.6",
         "doctrine/doctrine-bundle": "~1.4",
-        "sonata-project/admin-bundle": "2.3.*@dev",
-        "sonata-project/doctrine-orm-admin-bundle": "2.3.*@dev",
-        "sonata-project/easy-extends-bundle": "2.1.*@dev"
+        "sonata-project/admin-bundle": "~2.3",
+        "sonata-project/doctrine-orm-admin-bundle": "~2.3",
+        "sonata-project/easy-extends-bundle": "~2.1"
     },
     "minimum-stability": "dev",
     "target-dir": "Axioma/EmailTemplateBundle"
