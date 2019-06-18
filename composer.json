@@ -14,7 +14,6 @@
         "psr-0": { "Axioma\\EmailTemplateBundle": "" }
     },
     "require": {
-        "symfony/symfony": ">=2.3",
         "doctrine/orm": "~2.2,>=2.2.3,<=2.6",
         "doctrine/doctrine-bundle": "~1.4",
         "sonata-project/admin-bundle": "~2.3 || ~3.1",
