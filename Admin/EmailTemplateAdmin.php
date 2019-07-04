@@ -2,6 +2,8 @@
 
 namespace Axioma\EmailTemplateBundle\Admin;
 
+use A2lix\TranslationFormBundle\Form\Type\TranslationsType;
+use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -57,7 +59,7 @@ class EmailTemplateAdmin extends AbstractAdmin
         $mapper
             ->add('keyword')
             ->add('description')
-            ->add('subject')
+            ->add('translations.subject')
         ;
     }
 
@@ -69,7 +71,6 @@ class EmailTemplateAdmin extends AbstractAdmin
         $listMapper
             ->add('keyword')
             ->add('description')
-            ->add('subject')
             ->add('_action', '_action', array(
                 'actions' => array(
                     'edit' => array()
@@ -99,11 +100,18 @@ class EmailTemplateAdmin extends AbstractAdmin
             ->add('description', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
-            ->add('subject')
-            ->add('content', TextareaType::class, array(
-				'required' => false,
-                'attr' => array('class' => 'tinymce')
-            ))
+            ->add('translations', TranslationsType::class, [
+                'fields' => [
+                    'subject' => [
+                    ],
+                    'content' => [
+                        'field_type' => CKEditorType::class,
+                        'config'     => [
+                            'toolbar' => 'basic',
+                        ],
+                    ]
+                ]
+            ])
             ->setHelps(array(
                     'subject' => $help,
                     'content' => $help

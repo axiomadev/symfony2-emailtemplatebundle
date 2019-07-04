@@ -11,15 +11,17 @@
         }
     ],
     "autoload": {
-        "psr-0": { "Axioma\\EmailTemplateBundle": "" }
+        "psr-4": { "Axioma\\EmailTemplateBundle\\": "" }
     },
     "require": {
+        "a2lix/translation-form-bundle": ">=2.0",
+        "knplabs/doctrine-behaviors": "^1.6",
         "doctrine/orm": "^2.6",
         "doctrine/doctrine-bundle": "~1.4",
         "sonata-project/admin-bundle": "~2.3 || ~3.1",
         "sonata-project/doctrine-orm-admin-bundle": "~2.3 || ~3.1",
-        "sonata-project/easy-extends-bundle": "~2.1"
+        "sonata-project/easy-extends-bundle": "~2.1",
+        "friendsofsymfony/ckeditor-bundle": "^2.1"
     },
-    "minimum-stability": "dev",
-    "target-dir": "Axioma/EmailTemplateBundle"
+    "minimum-stability": "dev"
 }
