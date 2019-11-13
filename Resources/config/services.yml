@@ -5,8 +5,8 @@ parameters:
 services:
 
     axioma.admin.email_template:
-        class: Axioma\EmailTemplateBundle\Admin\EmailTemplateAdmin
-        arguments: [null, Axioma\EmailTemplateBundle\Entity\EmailTemplate, null]
+        class: 'Axioma\EmailTemplateBundle\Admin\EmailTemplateAdmin'
+        arguments: [null, 'Axioma\EmailTemplateBundle\Entity\EmailTemplate', null]
         tags:
-            - { name: sonata.admin, manager_type: orm, group: '%axioma.email_template.admin.group%', label: '%axioma.email_template.admin.label%' }
+            - { name: 'sonata.admin', manager_type: 'orm', group: '%axioma.email_template.admin.group%', label: '%axioma.email_template.admin.label%' }
 
