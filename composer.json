@@ -14,7 +14,6 @@
         "psr-4": { "Axioma\\EmailTemplateBundle\\": "" }
     },
     "require": {
-        "a2lix/translation-form-bundle": ">=2.0",
         "knplabs/doctrine-behaviors": "^1.6",
         "doctrine/orm": "^2.6",
         "doctrine/doctrine-bundle": "~1.4",
