@@ -2,20 +2,16 @@
 
 namespace Axioma\EmailTemplateBundle\Admin;
 
-use A2lix\TranslationFormBundle\Form\Type\TranslationsType;
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
 /**
  * Email templates admin
  */
-class EmailTemplateAdmin extends AbstractAdmin
+class EmailTemplateAdmin extends Admin
 {
     protected $baseRouteName = 'email_template';
     protected $baseRoutePattern = 'email_template';
@@ -59,7 +55,7 @@ class EmailTemplateAdmin extends AbstractAdmin
         $mapper
             ->add('keyword')
             ->add('description')
-            ->add('translations.subject')
+            ->add('subject')
         ;
     }
 
@@ -71,6 +67,7 @@ class EmailTemplateAdmin extends AbstractAdmin
         $listMapper
             ->add('keyword')
             ->add('description')
+            ->add('subject')
             ->add('_action', '_action', array(
                 'actions' => array(
                     'edit' => array()
@@ -100,18 +97,11 @@ class EmailTemplateAdmin extends AbstractAdmin
             ->add('description', null, array(
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
-            ->add('translations', TranslationsType::class, [
-                'fields' => [
-                    'subject' => [
-                    ],
-                    'content' => [
-                        'field_type' => CKEditorType::class,
-                        'config'     => [
-                            'toolbar' => 'basic',
-                        ],
-                    ]
-                ]
-            ])
+            ->add('subject')
+            ->add('content', 'textarea', array(
+				'required' => false,
+                'attr' => array('class' => 'tinymce')
+            ))
             ->setHelps(array(
                     'subject' => $help,
                     'content' => $help
