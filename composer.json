@@ -6,6 +6,10 @@
     "license": "MIT",
     "authors": [
         {
+            "name": "AXIOMA",
+            "homepage": "https://www.axiomadev.com"
+        },
+        {
             "name": "Valentin Karnauhov",
             "email": "v.karnauhov@axioma.lv"
         }

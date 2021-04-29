@@ -29,7 +29,7 @@ Installation
 #### 1. Add line to the block "require":
 
 ```yaml
-"axioma/email-template-bundle": "^2.3.0"
+"axioma/email-template-bundle": "^4.0"
 ```
 
 #### 2. Add "repositories" block if not exists or add line to existing:
