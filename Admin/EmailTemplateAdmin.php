@@ -2,16 +2,18 @@
 
 namespace Axioma\EmailTemplateBundle\Admin;
 
+use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
 /**
  * Email templates admin
  */
-class EmailTemplateAdmin extends Admin
+class EmailTemplateAdmin extends AbstractAdmin
 {
     protected $baseRouteName = 'email_template';
     protected $baseRoutePattern = 'email_template';
@@ -98,7 +100,7 @@ class EmailTemplateAdmin extends Admin
                 'disabled' => $this->isDebugMode() ? false : true,
             ))
             ->add('subject')
-            ->add('content', 'textarea', array(
+            ->add('content', TextareaType::class, array(
 				'required' => false,
                 'attr' => array('class' => 'tinymce')
             ))
