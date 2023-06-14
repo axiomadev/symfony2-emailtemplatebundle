@@ -62,6 +62,11 @@ class EmailTemplate
     protected $variables;
 
     /**
+     * @ORM\Column(type="boolean", nullable=true, name="turn_off_sending", options={"default": 0})
+     */
+    protected $turnOffSending = false;
+
+    /**
      * @var \DateTime
      *
      * @ORM\Column(name="created_at", type="datetime")
@@ -205,6 +210,16 @@ class EmailTemplate
     public function getVariables()
     {
         return $this->variables;
+    }
+
+    public function isTurnOffSending(): bool
+    {
+        return $this->turnOffSending;
+    }
+
+    public function setTurnOffSending(bool $turnOffSending): void
+    {
+        $this->turnOffSending = $turnOffSending;
     }
 
     /**

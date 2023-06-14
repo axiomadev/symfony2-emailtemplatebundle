@@ -5,6 +5,7 @@ namespace Axioma\EmailTemplateBundle\Admin;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
+use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Route\RouteCollection;
@@ -58,6 +59,7 @@ class EmailTemplateAdmin extends AbstractAdmin
             ->add('keyword')
             ->add('description')
             ->add('subject')
+            ->add('turnOffSending')
         ;
     }
 
@@ -70,6 +72,12 @@ class EmailTemplateAdmin extends AbstractAdmin
             ->add('keyword')
             ->add('description')
             ->add('subject')
+            ->add('turnOffSending', FieldDescriptionInterface::TYPE_CHOICE, [
+                'choices' => [
+                    true => 'Да',
+                    false => 'Нет',
+                ]
+            ])
             ->add('_action', '_action', array(
                 'actions' => array(
                     'edit' => array()
@@ -104,6 +112,7 @@ class EmailTemplateAdmin extends AbstractAdmin
 				'required' => false,
                 'attr' => array('class' => 'tinymce')
             ))
+            ->add('turnOffSending')
             ->setHelps(array(
                     'subject' => $help,
                     'content' => $help
